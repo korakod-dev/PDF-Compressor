@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือการใช้งาน - PDF Compressor</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --panel: #171a23;
+    --border: #2a2f3d;
+    --text: #e6e8ee;
+    --muted: #9aa1b2;
+    --accent: #5b8cff;
+  }
+  @media (prefers-color-scheme: light) {
+    :root {
+      --bg: #f4f5f8;
+      --panel: #ffffff;
+      --border: #e2e4ea;
+      --text: #1a1d29;
+      --muted: #6b7280;
+      --accent: #3d6bf0;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    padding: 40px 16px;
+  }
+  .wrap { width: 100%; max-width: 700px; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; }
+  .subtitle { color: var(--muted); margin: 0 0 28px; font-size: 0.9rem; }
+  h2 { font-size: 1.05rem; margin: 0 0 12px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  ol, ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 8px; line-height: 1.5; }
+  code {
+    background: var(--border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .note {
+    border-left: 3px solid var(--accent);
+    padding: 10px 14px;
+    background: rgba(91,140,255,0.08);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>คู่มือการใช้งาน PDF Compressor</h1>
+  <p class="subtitle">เว็บแอปบีบอัดไฟล์ PDF ทำงานในเบราว์เซอร์ ไม่ต้องติดตั้งหรือรัน server</p>
+
+  <div class="panel">
+    <h2>เริ่มใช้งาน</h2>
+    <ol>
+      <li>ดับเบิลคลิกเปิดไฟล์ <code>index.html</code> ด้วยเบราว์เซอร์ (ต้องมีอินเทอร์เน็ตตอนเปิดครั้งแรก เพื่อโหลดไลบรารีที่ใช้ประมวลผล)</li>
+      <li>ลากไฟล์ PDF มาวางในกรอบ หรือคลิกเพื่อเลือกไฟล์ (เลือกได้หลายไฟล์พร้อมกัน)</li>
+      <li>เลือกระดับการบีบอัดที่ต้องการ</li>
+      <li>กดปุ่ม <strong>บีบอัด</strong> แล้วรอดูสถานะความคืบหน้า</li>
+      <li>เมื่อเสร็จ กดปุ่ม <strong>ดาวน์โหลดไฟล์ที่บีบอัดแล้ว</strong> ของแต่ละไฟล์</li>
+    </ol>
+  </div>
+
+  <div class="panel">
+    <h2>ระดับการบีบอัด</h2>
+    <table>
+      <tr><th>ระดับ</th><th>ผลลัพธ์</th></tr>
+      <tr><td>บีบอัดมาก</td><td>ไฟล์เล็กที่สุด ความคมชัดของภาพลดลงมากสุด</td></tr>
+      <tr><td>สมดุล (แนะนำ)</td><td>ลดขนาดไฟล์ได้มาก ในขณะที่ยังอ่านง่าย</td></tr>
+      <tr><td>คุณภาพสูง</td><td>ไฟล์ใหญ่กว่า แต่ภาพคมชัดใกล้เคียงต้นฉบับ</td></tr>
+    </table>
+  </div>
+
+  <div class="panel">
+    <h2>อ่านสถานะการทำงาน</h2>
+    <ul>
+      <li><strong>แถบความคืบหน้ารวม</strong> ด้านบนของรายการ แสดง % ของงานทั้งหมดในคิว</li>
+      <li><strong>แถบความคืบหน้าต่อไฟล์</strong> แสดง % และหน้าที่กำลังประมวลผลของไฟล์นั้น</li>
+      <li>เมื่อไฟล์เสร็จจะแสดงขนาดไฟล์ก่อน/หลัง และเปอร์เซ็นต์ที่ลดลง</li>
+      <li>ถ้าไฟล์ใดมีปัญหา แถบจะเปลี่ยนเป็นสีแดงและแสดงข้อความข้อผิดพลาด</li>
+    </ul>
+  </div>
+
+  <div class="note">
+    <strong>ข้อควรทราบ:</strong> เครื่องมือนี้แปลงทุกหน้าของ PDF เป็นภาพก่อนบีบอัด ไฟล์ผลลัพธ์จึงเป็นเหมือนไฟล์สแกน
+    <strong>เลือก/คัดลอกข้อความไม่ได้</strong> เหมาะกับการลดขนาดไฟล์เพื่อส่งต่อหรือแนบอีเมล
+    ไม่เหมาะกับไฟล์ที่ต้องคัดลอกข้อความหรือค้นหาคำในภายหลัง
+  </div>
+
+  <div class="panel">
+    <h2>ความเป็นส่วนตัว</h2>
+    <p style="margin:0; line-height:1.5;">ไฟล์ PDF ทั้งหมดถูกประมวลผลในเครื่องของคุณเท่านั้น ไม่มีการอัปโหลดไฟล์ไปยังเซิร์ฟเวอร์ใดๆ</p>
+  </div>
+</div>
+</body>
+</html>
