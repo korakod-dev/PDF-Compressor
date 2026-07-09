@@ -1,32 +1,36 @@
 # PDF Compressor
 
-บีบอัดขนาดไฟล์ PDF ให้เล็กลง มีให้ใช้ 2 แบบ:
+Compress PDF file sizes. Available in 2 forms:
 
-1. **เว็บแอป** ([index.html](index.html)) — ทำงานฝั่ง browser ล้วน ๆ ด้วย [pdf.js](https://github.com/mozilla/pdf.js) และ [pdf-lib](https://github.com/Hopding/pdf-lib) ไม่ต้องอัปโหลดไฟล์ขึ้นเซิร์ฟเวอร์
-2. **สคริปต์ Python** ([PDF_Compressor.py](PDF_Compressor.py)) — ใช้ [Ghostscript](https://www.ghostscript.com/) บีบอัดไฟล์ผ่าน command line
+1. **Web app** ([index.html](index.html)) — runs entirely in the browser using [pdf.js](https://github.com/mozilla/pdf.js) and [pdf-lib](https://github.com/Hopding/pdf-lib). No files are uploaded to a server.
+2. **Python script** ([PDF_Compressor.py](PDF_Compressor.py)) — uses [Ghostscript](https://www.ghostscript.com/) to compress files via the command line.
 
-## วิธีใช้งานเว็บแอป
+## Screenshot
 
-เปิดไฟล์ [index.html](index.html) ในเบราว์เซอร์ (หรือรันเว็บเซิร์ฟเวอร์ในเครื่องแล้วเปิดผ่าน `http://localhost`) จากนั้นลากไฟล์ PDF ไปวางเพื่อบีบอัด
+![PDF Compressor web app](screenshots/webapp-screenshot.png)
 
-ดูวิธีใช้แบบละเอียดได้ที่ [manual.html](manual.html)
+## Using the web app
 
-## วิธีใช้งานสคริปต์ Python
+Open [index.html](index.html) in your browser (or run a local web server and open it via `http://localhost`), then drag and drop a PDF file to compress it.
 
-ต้องติดตั้ง [Ghostscript](https://www.ghostscript.com/) (คำสั่ง `gs`) ไว้ในเครื่องก่อน
+See the detailed guide at [manual.html](manual.html).
+
+## Using the Python script
+
+You need [Ghostscript](https://www.ghostscript.com/) (the `gs` command) installed on your machine first.
 
 ```bash
 python3 PDF_Compressor.py
 ```
 
-แก้ไขชื่อไฟล์ `input_pdf` / `output_pdf` ในไฟล์ [PDF_Compressor.py](PDF_Compressor.py) ตามต้องการ
+Edit the `input_pdf` / `output_pdf` file names in [PDF_Compressor.py](PDF_Compressor.py) as needed.
 
-## โครงสร้างโปรเจกต์
+## Project structure
 
 ```
 .
-├── index.html          # เว็บแอปบีบอัด PDF
-├── manual.html          # คู่มือการใช้งาน
-├── PDF_Compressor.py    # สคริปต์บีบอัดด้วย Ghostscript
-└── TestFile/            # ไฟล์ตัวอย่างสำหรับทดสอบ
+├── index.html          # PDF compression web app
+├── manual.html          # Usage guide
+├── PDF_Compressor.py    # Compression script using Ghostscript
+└── TestFile/            # Sample files for testing
 ```
